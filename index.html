@@ -11,7 +11,7 @@
 
 <style>
   /* COLORES: --acento es el lila. Si quiere cambiarlo, reemplace solo ese código */
-  :root { --acento: #B8A4FF; --tinta: #111111; --suave: #4a4a4a; --papel: #F3F1EC; --punto: #1B1B1B; }
+  :root { --acento: #B8A4FF; --tinta: #111111; --suave: #4a4a4a; --papel: #F3F1EC; --punto: #1B1B1B; --sombra: #BDB5A6; --sombra-hover: #A9A090; }
 
   * { box-sizing: border-box; }
   body { margin: 0; color: var(--tinta); background: var(--papel);
@@ -53,7 +53,7 @@
   article.ancho { padding-top: 44px; padding-bottom: 24px; }
   article p { margin: 0 0 1.2em; }
   h2 { font-family: "Archivo Black", Arial, sans-serif; text-transform: uppercase; font-size: 30px;
-       line-height: 1.15; letter-spacing: -0.01em; margin: 2em 0 .8em; font-weight: 400; }
+       line-height: 1.35; letter-spacing: -0.01em; margin: 2em 0 .8em; font-weight: 400; }
   h2 span { background: var(--acento); padding: 0 .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   h2::before { content: "✱ "; color: var(--tinta); }
 
@@ -78,10 +78,39 @@
   .metodo h2 { font-size: 22px; margin: 0 -22px 18px; padding: 12px 22px; background: var(--acento);
                border-bottom: 2px solid var(--tinta); }
   .metodo h2::before { content: none; }
+  .metodo h2 span, .metodo h2 { box-shadow: none; }
 
   a { color: var(--tinta); text-decoration-color: var(--acento); text-decoration-thickness: 3px; }
   footer { border-top: 3px solid var(--tinta); padding: 18px 0 28px; font-size: 13px; font-weight: 700;
            text-transform: uppercase; }
+
+  /* ---------- RECORTES (collage dentro del texto) ---------- */
+  .recorte { width: 190px; height: auto; margin: 4px 0 14px; shape-margin: 12px;
+             transition: transform .35s ease; transform: rotate(var(--giro)); }
+  .recorte.der { float: right; margin-left: 22px; margin-right: -30px; }
+  .recorte.izq { float: left; margin-right: 22px; margin-left: -30px; }
+  .recorte:hover { transform: rotate(calc(var(--giro) * -1)) scale(1.06); }
+  h2 { clear: both; }
+  figure, blockquote, .cifras, .metodo { clear: both; }
+
+  /* ---------- PROFUNDIDAD Y MOVIMIENTO ---------- */
+  article mark { background: linear-gradient(transparent 52%, var(--acento) 52%); color: inherit; padding: 0 2px; font-weight: 700; }
+  figure, .cifras div, .metodo, blockquote { box-shadow: 7px 7px 0 var(--sombra); transition: transform .2s ease, box-shadow .2s ease; }
+  figure:hover, .metodo:hover, blockquote:hover { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--sombra-hover); }
+  .cifras div:hover { transform: translate(-3px, -3px) rotate(-1deg); box-shadow: 10px 10px 0 var(--sombra-hover); }
+  .cifras div:nth-child(2):hover { transform: translate(-3px, -3px) rotate(-3deg); }
+  blockquote { box-shadow: 7px 7px 0 var(--acento); }
+  blockquote:hover { box-shadow: 10px 10px 0 var(--acento); }
+  article a { transition: background .2s ease; }
+  article a:hover { background: var(--acento); text-decoration-color: var(--tinta); }
+  .boton-descarga { display: inline-block; margin-top: 6px; padding: 10px 16px; background: var(--acento); color: var(--tinta);
+                    border: 2px solid var(--tinta); box-shadow: 5px 5px 0 var(--tinta); text-decoration: none;
+                    font-family: "Archivo Black", Arial, sans-serif; font-size: 15px; transition: transform .15s ease, box-shadow .15s ease; }
+  .boton-descarga:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--tinta); background: var(--acento); }
+  .boton-descarga:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--tinta); }
+  .asterisco-grande { transition: transform .6s ease; }
+  .banner:hover .asterisco-grande { transform: rotate(57deg); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
   /* En pantallas de celular */
   @media (max-width: 620px) {
@@ -96,6 +125,9 @@
     .bajada { font-size: 20px; padding-left: 16px; border-left-width: 6px; }
     h2 { font-size: 24px; }
     .cifras { grid-template-columns: 1fr; }
+    .recorte { width: 118px; }
+    .recorte.der { margin-right: -6px; margin-left: 12px; }
+    .recorte.izq { margin-left: -6px; margin-right: 12px; }
   }
 </style>
 </head>
@@ -131,9 +163,10 @@
 <article class="ancho">
 
   <!-- 6. ENTRADA: qué, quién, cuándo, dónde y según quién -->
+  <img class="recorte der" style="--giro:5deg; shape-outside: url(libros.png);" src="libros.png" alt="" aria-hidden="true">
   <p>Obtener un título universitario no garantiza las mismas oportunidades laborales para mujeres y hombres. En Colombia, las recién graduadas de pregrado son mayoría, pero su acceso al empleo formal continúa por debajo del de sus compañeros, una diferencia que también se refleja en los ingresos y que varía según la carrera y el territorio.</p>
 
-  <p>De acuerdo con cifras del Observatorio Laboral para la Educación (OLE), del Ministerio de Educación, el 72,3 % de las mujeres que se graduaron de pregrado en 2022 cotizaba a salud y pensión un año después, frente al 74,8 % de los hombres. La diferencia es de 2,5 puntos porcentuales.</p>
+  <p>De acuerdo con cifras del Observatorio Laboral para la Educación (OLE), del Ministerio de Educación, el 72,3 % de las mujeres que se graduaron de pregrado en 2022 cotizaba a salud y pensión un año después, frente al 74,8 % de los hombres. <mark>La diferencia es de 2,5 puntos porcentuales</mark>.</p>
 
   <!-- 7. CIFRAS DESTACADAS: tres números que el lector debe recordar -->
   <div class="cifras">
@@ -142,28 +175,30 @@
     <div><b>4,8 → 5,5</b>puntos: así creció la brecha en el Caribe entre 2020 y 2022</div>
   </div>
 
-  <p>El contraste resulta significativo: ese mismo año, las mujeres representaron el 58 % de los graduados de pregrado en el país, con 224.952 títulos, frente a 164.434 obtenidos por hombres. Es decir, aunque ellas son mayoría al finalizar sus estudios, su vinculación laboral formal no ocurre en la misma proporción.</p>
+  <p>El contraste resulta significativo: ese mismo año, <mark>las mujeres representaron el 58 % de los graduados</mark> de pregrado en el país, con 224.952 títulos, frente a 164.434 obtenidos por hombres. Es decir, aunque son mayoría al finalizar sus estudios, su vinculación laboral formal no ocurre en la misma proporción.</p>
 
   <p>La brecha tampoco muestra una reducción sostenida. En 2020 fue de 2,4 puntos porcentuales; en 2021, de 2,1; y en 2022 volvió a aumentar hasta 2,5 puntos. La diferencia ya se registraba antes de la pandemia, cuando alcanzó 2,8 puntos en 2019.</p>
 
   <!-- 8. CUERPO: un subtítulo (h2) por cada hallazgo. Para agregar otro, copie desde <h2> hasta el último </p> -->
   <h2><span>La desigualdad también depende de la carrera</span></h2>
+  <img class="recorte izq" style="--giro:-5deg; shape-outside: url(microscopio.png);" src="microscopio.png" alt="" aria-hidden="true">
   <p>Las diferencias no se presentan de la misma manera en todas las áreas de conocimiento. Uno de los hallazgos más relevantes está en las carreras relacionadas con ciencia, tecnología, ingeniería y matemáticas (STEM), donde la brecha de vinculación laboral formal es considerablemente mayor.</p>
 
-  <p>En estas áreas, el 72,5 % de las mujeres graduadas logró vincularse formalmente, frente al 78,3 % de los hombres. La diferencia es de 5,8 puntos porcentuales. Fuera de STEM, en cambio, las tasas son prácticamente iguales: 72,3 % para ellas y 72,4 % para ellos.</p>
+  <p>En estas áreas, el 72,5 % de las mujeres graduadas logró vincularse formalmente, frente al 78,3 % de los hombres. <mark>La diferencia es de 5,8 puntos porcentuales</mark>. Fuera de STEM, en cambio, las tasas son prácticamente iguales: 72,3 % para las mujeres y 72,4 % para los hombres.</p>
 
   <!-- GRÁFICO 1: STEM frente al resto de carreras (Flourish) -->
   <figure>
     <div class="flourish-embed flourish-chart" data-src="visualisation/31065932"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31065932/thumbnail" width="100%" alt="Gráfico de barras: en las carreras STEM, 72,5 % de las mujeres y 78,3 % de los hombres tienen empleo formal; en el resto, 72,3 % y 72,4 %" /></noscript></div><div class="flourish-fallback" data-for="visualisation/31065932"><a href="https://public.flourish.studio/visualisation/31065932/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31065932/visualisation.json?ref=embed-script</a></div>
   </figure>
 
-  <p>La desigualdad se acentúa en las Tecnologías de la Información y la Comunicación (TIC). Allí, la tasa de vinculación laboral formal de las mujeres fue de 67,8 %, mientras que la de los hombres alcanzó el 76,5 %, una brecha de 8,8 puntos porcentuales.</p>
+  <p>La desigualdad se acentúa en las Tecnologías de la Información y la Comunicación (TIC). Allí, la tasa de vinculación laboral formal de las mujeres fue de 67,8 %, mientras que la de los hombres alcanzó el 76,5 %, <mark>una brecha de 8,8 puntos porcentuales</mark>.</p>
 
-  <p>A esta diferencia se suma una menor participación femenina en estas carreras. Solo 35 de cada 100 graduados STEM fueron mujeres. Además, apenas 17 de cada 100 mujeres que obtuvieron un título de pregrado eligieron alguna de estas áreas, frente a 42 de cada 100 hombres.</p>
+  <p>A esta diferencia se suma una menor participación femenina en estas carreras. Solo 35 de cada 100 graduados STEM fueron mujeres. Además, <mark>apenas 17 de cada 100 mujeres</mark> que obtuvieron un título de pregrado eligieron alguna de estas áreas, frente a 42 de cada 100 hombres.</p>
 
-  <p>La distancia de las mujeres con estas áreas empieza mucho antes de la universidad. Así lo explicó la economista Luz Karime Abadía, decana de Ciencias Económicas y Administrativas de la Pontificia Universidad Javeriana, durante el XI Foro de Políticas Públicas en Educación, realizado en mayo de 2026 en la Universidad del Norte.</p>
+  <img class="recorte der" style="--giro:8deg; shape-outside: url(megafono.png);" src="megafono.png" alt="" aria-hidden="true">
+  <p>La distancia de las mujeres con estas áreas empieza mucho antes de la universidad. Así lo explicó la economista Luz Karime Abadía, decana de Ciencias Económicas y Administrativas de la Pontificia Universidad Javeriana, durante el <a href="https://www.uninorte.edu.co/web/grupo-prensa/w/foro-de-politicas-publicas-analizo-las-desigualdades-de-genero-en-areas-stem" target="_blank" rel="noopener">XI Foro de Políticas Públicas en Educación</a>, realizado en mayo de 2026 en la Universidad del Norte.</p>
 
-  <p>Según los datos que presentó, en las pruebas Saber del Icfes niñas y niños obtienen puntajes similares en matemáticas en tercero de primaria, pero desde quinto aparece una brecha a favor de ellos que crece hasta la universidad. En las pruebas internacionales PISA, Colombia tiene una de las brechas más altas entre los países evaluados: cerca de 20 puntos en contra de las estudiantes.</p>
+  <p>Con base en las pruebas Saber del Icfes, la economista mostró que en tercero de primaria niñas y niños obtienen puntajes similares en matemáticas. La diferencia aparece en quinto y crece en cada nivel hasta la universidad, siempre en desventaja para las estudiantes. En las pruebas internacionales PISA, Colombia registra una de las brechas en matemáticas más altas entre los países evaluados: cerca de 20 puntos.</p>
 
   <p>Para Abadía, esa diferencia no responde a la capacidad de las mujeres, sino a factores culturales: los estereotipos que la sociedad transmite desde la infancia sobre las profesiones y los oficios que corresponderían a cada género. Según la economista, lo que ocurre desde pequeños con el puntaje en matemáticas «afecta la elección de carrera y posteriormente el sector económico en el que uno va a trabajar».</p>
 
@@ -180,8 +215,9 @@
     <div class="flourish-embed flourish-chart" data-src="visualisation/31073069"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31073069/thumbnail" width="100%" alt="Gráfico de barras de brecha por área: la mayor está en TIC (8,8 puntos); en Administración y Derecho y en Salud las mujeres se vinculan más" /></noscript></div><div class="flourish-fallback" data-for="visualisation/31073069"><a href="https://public.flourish.studio/visualisation/31073069/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31073069/visualisation.json?ref=embed-script</a></div>
   </figure>
 
-  <h2><span>Menor brecha de empleo, pero también de ingresos</span></h2>
-  <p>La desigualdad laboral no termina con la contratación. Entre los graduados de 2022 que cotizaban a seguridad social, el 53,6 % de las mujeres tenía un ingreso base de cotización de hasta 1,5 salarios mínimos, frente al 43,6 % de los hombres.</p>
+  <h2><span>La brecha también está en los ingresos</span></h2>
+  <img class="recorte izq" style="--giro:-6deg; shape-outside: url(billetes.png);" src="billetes.png" alt="" aria-hidden="true">
+  <p>La desigualdad laboral no termina con la contratación. Entre los graduados de 2022 que cotizaban a seguridad social, <mark>el 53,6 % de las mujeres</mark> tenía un ingreso base de cotización de hasta 1,5 salarios mínimos, frente al 43,6 % de los hombres.</p>
 
   <p>En el extremo superior de la distribución, el 18 % de las mujeres cotizaba sobre ingresos superiores a 2,5 salarios mínimos, mientras que entre los hombres la proporción era del 26,6 %.</p>
 
@@ -190,20 +226,20 @@
     <div class="flourish-embed flourish-chart" data-src="visualisation/31066273"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31066273/thumbnail" width="100%" alt="Gráfico de ingresos: 53,6 % de las mujeres y 43,6 % de los hombres con empleo formal ganan hasta 1,5 salarios mínimos" /></noscript></div><div class="flourish-fallback" data-for="visualisation/31066273"><a href="https://public.flourish.studio/visualisation/31066273/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31066273/visualisation.json?ref=embed-script</a></div>
   </figure>
 
-  <p>Abadía también se refirió a la llamada discriminación estadística: cuando un hombre y una mujer llegan a la etapa final de un proceso de selección, a ella suelen ofrecerle un salario menor como una forma de cubrirse ante el riesgo de un embarazo.</p>
+  <p>Abadía también se refirió a la llamada discriminación estadística: cuando un hombre y una mujer llegan a la etapa final de un proceso de selección, a la candidata suelen ofrecerle un salario menor como una forma de cubrirse ante el riesgo de un embarazo.</p>
 
-  <p>La diferencia también aparece en áreas donde las mujeres consiguen vincularse en mayor proporción. En Salud, el rango de ingreso más frecuente para ellas se ubicó entre 1,5 y 2,5 salarios mínimos, mientras que para los hombres estuvo entre 2,5 y 4. En Administración y Derecho, el rango típico femenino fue de 1 a 1,5 salarios mínimos, frente a 1,5 a 2,5 para ellos.</p>
+  <p>La diferencia también aparece en áreas donde las mujeres consiguen vincularse en mayor proporción. En Salud, el rango de ingreso más frecuente para las mujeres se ubicó entre 1,5 y 2,5 salarios mínimos, mientras que para los hombres estuvo entre 2,5 y 4. En Administración y Derecho, el rango típico femenino fue de 1 a 1,5 salarios mínimos, frente a 1,5 a 2,5 el masculino.</p>
 
-  <p>En Ciencias Sociales, Periodismo e Información, las mujeres representan cerca de tres de cada cuatro graduados. No obstante, su tasa de vinculación laboral formal fue de 67,5 %, frente al 70,6 % de los hombres. También se ubicaron en un rango salarial inferior: entre 1 y 1,5 salarios mínimos, mientras que el de ellos estuvo entre 1,5 y 2,5.</p>
+  <p>En Ciencias Sociales, Periodismo e Información, las mujeres representan cerca de tres de cada cuatro graduados. No obstante, su tasa de vinculación laboral formal fue de 67,5 %, frente al 70,6 % de los hombres. También se ubicaron en un rango salarial inferior: entre 1 y 1,5 salarios mínimos, mientras que el de los hombres estuvo entre 1,5 y 2,5.</p>
 
   <h2><span>El Caribe, la región con la mayor brecha</span></h2>
-  <p>El territorio también marca diferencias. Entre las seis regiones analizadas, el Caribe registró la mayor brecha de vinculación laboral formal: 5,5 puntos porcentuales. El 60,6 % de las mujeres graduadas cotizaba a seguridad social un año después de obtener su título, frente al 66,1 % de los hombres.</p>
+  <p>El territorio también marca diferencias. Entre las seis regiones analizadas, el Caribe registró <mark>la mayor brecha de vinculación laboral formal: 5,5 puntos porcentuales</mark>. El 60,6 % de las mujeres graduadas cotizaba a seguridad social un año después de obtener su título, frente al 66,1 % de los hombres.</p>
 
   <p>La diferencia aumentó durante el periodo estudiado: pasó de 4,8 puntos en 2020 a 4,9 en 2021 y 5,5 en 2022.</p>
 
-  <p>Dentro de la región, La Guajira presentó el contraste más amplio. En 2022, la tasa de vinculación de las mujeres fue de 50,3 %, mientras que la de los hombres alcanzó el 60,5 %. La brecha llegó a 10,2 puntos porcentuales, seis veces más que la registrada en 2020.</p>
+  <p>Dentro de la región, La Guajira presentó el contraste más amplio. En 2022, la tasa de vinculación de las mujeres fue de 50,3 %, mientras que la de los hombres alcanzó el 60,5 %. <mark>La brecha llegó a 10,2 puntos porcentuales</mark>, seis veces más que la registrada en 2020.</p>
 
-  <p>En las ciudades, Cartagena tuvo una diferencia de 7,4 puntos: 62,5 % de las mujeres frente a 69,9 % de los hombres. Barranquilla mostró una brecha menor, de 2,1 puntos, con tasas de 69,2 % y 71,3 %, respectivamente.</p>
+  <p>En las ciudades, <mark>Cartagena tuvo una diferencia de 7,4 puntos</mark>: 62,5 % de las mujeres frente a 69,9 % de los hombres. Barranquilla mostró una brecha menor, de 2,1 puntos, con tasas de 69,2 % y 71,3 %, respectivamente.</p>
 
   <!-- GRÁFICO 4: mapa de la brecha en el Caribe (Flourish) -->
   <figure>
@@ -213,6 +249,7 @@
   <p>Estos resultados evidencian que las oportunidades de vinculación laboral formal no son homogéneas y que las diferencias entre mujeres y hombres adquieren dimensiones distintas según el lugar donde se estudia.</p>
 
   <h2><span>Una brecha que requiere más respuestas</span></h2>
+  <img class="recorte der" style="--giro:-6deg; shape-outside: url(lupa.png);" src="lupa.png" alt="" aria-hidden="true">
   <p>Las cifras permiten identificar dónde se concentran las diferencias, pero no explican por sí solas por qué ocurren. Factores como la elección de carrera, las condiciones del mercado laboral regional, las responsabilidades de cuidado o la informalidad pueden influir en las trayectorias profesionales, aunque esta base no permite establecer el peso de cada uno.</p>
 
   <p>Además, el indicador del Observatorio Laboral para la Educación mide únicamente la cotización a salud y pensión. Por tanto, no representa todo el empleo: una persona que no aparece como vinculada puede estar trabajando en la informalidad, estudiando o incluso haber emigrado.</p>
@@ -225,7 +262,8 @@
     <p><strong>Los datos.</strong> Usamos información del Observatorio Laboral para la Educación (OLE) sobre graduados de 2020, 2021 y 2022, con seguimiento un año después. Para 2022, analizamos 389.386 graduados: 224.952 mujeres y 164.434 hombres.</p>
     <p><strong>Los cálculos.</strong> Calculamos la tasa de vinculación formal dividiendo el número de graduados que cotizan a salud y pensión entre el total de graduados. La brecha corresponde a la diferencia entre las tasas de hombres y mujeres, expresada en puntos porcentuales.</p>
     <p><strong>Los límites.</strong> Los datos reflejan únicamente la cotización formal; no permiten identificar a todas las personas que trabajan ni determinar las causas de las brechas. Los ingresos corresponden al ingreso base de cotización (IBC), expresado en rangos.</p>
-    <p><strong>Descargue los datos:</strong> <a href="Datos_brecha_genero_recien_graduados.xlsx" download>Datos_brecha_genero_recien_graduados.xlsx</a> (Excel, 37 KB). Incluye la tabla y una hoja con la ficha técnica y la guía de uso.</p>
+    <p><strong>Descargue los datos.</strong> Incluye la tabla y una hoja con la ficha técnica y la guía de uso.</p>
+    <p><a class="boton-descarga" href="Datos_brecha_genero_recien_graduados.xlsx" download>↓ Descargar Excel (37 KB)</a></p>
   </section>
 
 </article>
